@@ -1,0 +1,53 @@
+<%if(emply&&emplyCount){%>
+  <div class="container p-2" style="display: flex; justify-content: space-between;">
+    <div>
+      <form action="/api/v1/admin/filter-date" method="POST">
+        <input type="date" value="<%= startDate %>" name="startDate" />
+        <input type="date" value="<%= endDate %>" name="endDate" />
+        <button type="submit">Apply</button>
+      </form>
+    </div>
+    <div>
+      Total Employee : <%= emplyCount %>
+    </div>
+  </div>
+
+  <div class="container text-center mt-2">
+    <div class="row" style="background-color: lightgrey;">
+      <div class="col-md-3">Employee ID</div>
+      <div class="col-md-3">Employee Name</div>
+      <div class="col-md-3">Mobile No.</div>
+      <div class="col-md-3">Attendence</div>
+    </div>
+    <hr>
+    <%for(emp of emply){%>
+      <div class="row">
+        <div class="col-md-3">
+          <%=emp.id%>
+        </div>
+        <div class="col-md-3">
+          <%=emp.name%>
+        </div>
+        <div class="col-md-3">
+          <%=emp.mobile%>
+        </div>
+        <%if(emp.Attendences){%>
+          <div class="col-md-3">
+            <%=((emp.Attendences.length*100 /totalDays).toFixed(2))%>%
+          </div>
+          <%}else{%>
+            <div class="col-md-3">
+              <small>0 % </small>
+            </div>
+            <%}%>
+      </div>
+      <hr>
+      <%}%>
+  </div>
+  <%}else{%>
+    <div class="row">
+      <div class="col">
+        No Result !!!
+      </div>
+    </div>
+    <%}%>

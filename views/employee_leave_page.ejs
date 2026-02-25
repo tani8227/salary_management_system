@@ -1,0 +1,27 @@
+<div
+    style="width: 100vw; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 1rem;">
+    <div style="width:50%; display: flex; justify-content: center; align-items: center; background-color:seashell;">
+        <h3> Apply Leave </h3>
+    </div>
+    <div
+        style="width:50%; display:flex; flex-direction: column; justify-content:center; align-items: center; background-color:antiquewhite; padding: 1rem;">
+        <form action="/api/v1/employee/apply-leave" method="POST"
+            style="width: 100%; display: flex; flex-direction: column; justify-content: center; align-items:center; gap:2;">
+            <div style="display: flex; ">
+                <label for="date">Total Days :</label>&nbsp;
+                <input type="text" name="total_days" placeholder="Total Days" />
+            </div>
+            <div style="display: flex; margin-top: 1rem; ">
+                <label for="date">Leave Start Date :</label>&nbsp;
+                <input type="date" name="leave_start_date" placeholder="Salary Date" />
+            </div>
+            <div style="display: flex; margin-top: 1rem; ">
+                <label for="date">Leave End Date :</label>&nbsp;
+                <input type="date" name="leave_end_date" placeholder="Salary Date" />
+            </div>
+
+            <button style="margin-top: 1rem;" type="submit">Apply</button>
+        </form>
+
+    </div>
+</div>

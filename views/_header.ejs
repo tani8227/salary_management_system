@@ -1,0 +1,63 @@
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+
+<nav class="navbar navbar-expand-lg bg-body-tertiary" data-bs-theme="dark">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="#"></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0 gap-3">
+                <li class="nav-item">
+                    <a class="nav-link active" aria-current="page" href="/">Home</a>
+                </li>
+                <% if(locals.user&&locals.user.base_salary){ %>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/api/v1/employee/attendence-page">Add Attendance </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/api/v1/employee/leave-page">Apply Leave </a>
+                    </li>
+                   
+                    <%}else if(locals.user&&locals.user.role=='admin'){%>
+                        <li class="nav-item">
+                            <a class="nav-link active" href="/api/v1/admin/create-employee-page">Add Employee</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" >Create Salary</a>
+                        </li>
+                        <%}else{%>
+                            <li class="nav-item">
+                            <a class="nav-link active" href="/api/v1/employee/sign_in">employee Login</a>
+                        </li>
+                            <%}%>
+                            <li class="nav-item">
+                                <form action="/"
+                                    style="display: flex; flex-direction: row; justify-content: center; align-items: center;">
+                                    <div class="form-group mx-sm-3 mb-0">
+                                        <input type="text" name="search" id="search" class="form-control"
+                                            placeholder="search" />
+                                    </div>
+                                    <button type="submit" class="btn btn-dark mb-0">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18"
+                                            fill="currentColor" class="bi bi-search" viewBox="0 0 16 16">
+                                            <path
+                                                d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0" />
+                                        </svg>
+                                    </button>
+                                </form>
+                            </li>
+            </ul>
+            <%if(locals.user){%>
+                <a class="btn text-white" href="/api/v1/user/log-out">LOG OUT</a>
+                <a class="btn text-white">
+                    <%= locals.user.name %>
+                </a>
+                <%}else{%>
+                    <a class="btn text-white" href="/api/v1/admin/sign_in">Admin Login</a>
+                    <%}%>
+        </div>
+    </div>
+</nav>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>

@@ -1,0 +1,48 @@
+<%if(emply&&emply.length>0){%>
+
+  <div class="container p-2" style="display: flex; justify-content: space-between;">
+    <div>
+      <form action="/api/v1/employee/filter-date" method="POST">
+        <input type="date" value="<%= startDate %>" name="startDate" />
+        <input type="date" value="<%= endDate %>" name="endDate" />
+        <button type="submit">Apply</button>
+      </form>
+    </div>
+
+  </div>
+
+  <div class="container text-center mt-2">
+    <div class="row" style="background-color: lightgrey;">
+      <div class="col-md-3">Employee ID</div>
+      <div class="col-md-3">Employee Name</div>
+      <div class="col-md-3">Mobile No.</div>
+      <div class="col-md-3">Attendence</div>
+    </div>
+    <hr>
+
+    <div class="row">
+      <div class="col-md-3">
+        <%=emply[0].id%>
+      </div>
+      <div class="col-md-3">
+        <%=emply[0].name%>
+      </div>
+      <div class="col-md-3">
+        <%=emply[0].Emply.mobile%>
+      </div>
+      <%if(percentage){%>
+        <div class="col-md-3">
+          <%= percentage %>%
+        </div>
+        <%}else{%>
+          <div class="col-md-3">
+            <small>0 % </small>
+          </div>
+          <%}%>
+        </div>
+        <hr>
+        <%}else {%>
+             <div>No Result Found !!!</div>
+          <%}%>
+
+  </div>

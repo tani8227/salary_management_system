@@ -1,0 +1,23 @@
+<%if(emply&&date){%>
+<div
+    style="width: 100vw; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 1rem;">
+    <div style="width:50%; display: flex; justify-content: center; align-items: center; background-color:seashell;">
+        <h3> Employee Attendence Page</h3>
+    </div>
+    <div
+        style="width:50%; display:flex; flex-direction: column; justify-content:center; align-items: center; background-color:antiquewhite; padding: 1rem;">
+        <form action="/api/v1/employee/submit-attendence" method="POST"
+            style="width: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 1rem;">
+            <input type="text"  value="<%= emply.name %>" name="name" placeholder="Employee Name" />
+            <input type="text" name="daily_hours" placeholder="Daily Hours" />
+            <input type="text" name="over_time" placeholder="Over Time" />
+            <div style="display: flex; ">
+                <label for="date">Date :</label>&nbsp;
+                <input type="date" id="attendence-day" value="<%= date %>"  name="work_date" placeholder="Work Date" />
+            </div>
+            <button type="submit">submit</button>
+        </form>
+    </div>
+</div>
+<script src="/js/custom.js"></script>
+<%}%>
