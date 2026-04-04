@@ -8,7 +8,7 @@ import * as adminController from "../../../../controllers/Admin/admin_controller
 adminRouter.use('/salary', salaryRouter);
 adminRouter.get('/sign_up', adminController.adminSignUpPage);
 adminRouter.get('/sign_in', adminController.adminSignInPage);
-adminRouter.get('/dashboard', adminController.adminDashBoard);
+adminRouter.get('/dashboard', passport.checkAuthentication, adminController.adminDashBoard);
 adminRouter.get('/create-employee-page', passport.checkAuthentication, adminController.createEmployeePage);
 adminRouter.post('/create-employee', passport.checkAuthentication , adminController.createEmployee);
 adminRouter.post('/filter-date', passport.checkAuthentication, adminController.filterDate);

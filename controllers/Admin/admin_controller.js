@@ -1,9 +1,8 @@
 import db from "../../model/index.model.js"
 import { Op } from "sequelize";
 
-const User = db.User
+
 const Emply = db.Emply;
-const Slry = db.Slry;
 const Attendence = db.Attendence;
 
 
@@ -25,8 +24,6 @@ export const adminSignInPage = async (req, res) => {
 
 export const createEmployeePage = async (req, res) => {
 
-
-
     return res.render('create_employee_page',
         {
             title: "create-employee-page",
@@ -38,7 +35,16 @@ export const createEmployeePage = async (req, res) => {
 export const createEmployee = async (req, res) => {
     try {
         const { name, email, mobile, address, base_salary, password, role } = req.body;
-        if (req.user && req.user.role == 'admin') {
+        
+        const emply= await Emply.findOne(
+            {
+                where:
+                {
+                    email:email
+                }
+            });
+
+        if (emply && req.user && req.user.role == 'admin') {
             const newEmply = await Emply.create(
                 {
                     name: name,

@@ -1,5 +1,5 @@
-import { where } from "sequelize";
 import db from "../../model/index.model.js"
+import bcrypt from "bcrypt";
 
 const User = db.User;
 
@@ -20,33 +20,29 @@ export const signUp = async (req, res) => {
                     }
                 });
             if (user) {
-                if (user.role == 'admin') {
-
-                    return res.redirect("/api/v1/admin/sign_in");
-                } else {
-                    return res.redirect("/api/v1/employee/sign_in");
-                }
+                return res.redirect("/api/v1/employee/sign_in");
             } else {
+                const hashPassword = await bcrypt.hash(password, 10);
                 if (user && user.role == 'admin') {
-
                     const newAdmin = await User.create(
                         {
                             name: name,
                             email: email,
                             role: role,
-                            password: password,
+                            password: hashPassword,
                         });
                     if (newAdmin) {
                         req.flash('success', "sign up successfully")
                         return res.redirect("/api/v1/admin/sign_in");
                     }
-                } else {
+                }
+                else {
                     const newUser = await User.create(
                         {
                             name: name,
                             email: email,
                             role: role,
-                            password: password,
+                            password: hashPassword,
                         });
                     if (newUser) {
                         req.flash('success', "sign up successfully")
@@ -62,15 +58,13 @@ export const signUp = async (req, res) => {
 
 export const signIn = (req, res) => {
     const { role } = req.body;
-      
     req.flash('success', "login successfully");
     if (role == 'admin') {
-        
+
         return res.redirect('/api/v1/admin/dashboard');
     }
     if (role == 'employee') {
         return res.redirect('/api/v1/employee/dashboard');
-
     }
 }
 
@@ -81,9 +75,8 @@ export const Logout = async (req, res) => {
     req.logout((err) => {
         if (err) {
             req.flash('error', "error in logout");
-            return res.redirect('back');
+            return res.redirect('back')
         }
+        return res.redirect('/');
     })
-    
-    return res.redirect('/');
 }

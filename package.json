@@ -11,6 +11,7 @@
     "start": "nodemon index.js node index.js"
   },
   "dependencies": {
+    "bcrypt": "^6.0.0",
     "connect-session-sequelize": "^8.0.5",
     "dotenv": "^17.2.3",
     "ejs": "^4.0.1",

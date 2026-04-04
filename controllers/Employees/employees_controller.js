@@ -41,7 +41,7 @@ export const employeeDashBoard = async (req, res) => {
         const lastDay = endDate.split('-')[2];
 
         const totalDays = Number(lastDay) - Number(firstDay) + 1 - 4;
-
+       
 
         const emply = await Attendence.findAll(
             {
@@ -81,8 +81,6 @@ export const filterDate = async (req, res) => {
     try {
 
         const { startDate, endDate } = req.body;
-
-
 
         const emply = await Attendence.findAll(
             {
@@ -130,29 +128,32 @@ export const filterDate = async (req, res) => {
 
 
 
-
-
-
 export const employeeAttendencePage = async (req, res) => {
-    if (req.user && req.user.role !== 'admin') {
-        const defaultDate = new Date();
-        const formattedDate = defaultDate.toISOString().split('T')[0];
-        const emply = await Emply.findOne(
-            {
-                where:
+
+    try {
+        if (req.user && req.user.role !== 'admin') {
+            const defaultDate = new Date();
+            const formattedDate = defaultDate.toISOString().split('T')[0];
+            const emply = await Emply.findOne(
                 {
-                    id: req.user.id
+                    where:
+                    {
+                        id: req.user.id
+                    }
+                });
+                return res.render('employee_attendence_page',
+                    {
+                        title: 'employee-attendcence-page',
+                        emply: emply,
+                        date: formattedDate
+                    });
+                } else {
+                    return res.redirect('/api/v1/admin/dashboard');
                 }
-            })
-        return res.render('employee_attendence_page',
-            {
-                title: 'employee-attendcence-page',
-                emply: emply,
-                date: formattedDate
-            });
-    } else {
-        return res.redirect('/api/v1/employee/sign_in');
-    }
+            } catch (error) {
+                 req.flash('error employee not found !!!')
+                 return res.redirect('/api/v1/employee/sign_in');
+            }
 }
 
 export const submitAttendence = async (req, res) => {

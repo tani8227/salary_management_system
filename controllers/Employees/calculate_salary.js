@@ -10,7 +10,6 @@ const Slry = db.Slry
 
 export const calculateSalary = async () => {
     try {
-
         const defaultStartDate = new Date();
         const defaultEndDate = new Date();
         const formattedDate = defaultStartDate.toISOString().split('T')[0];

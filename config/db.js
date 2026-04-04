@@ -3,7 +3,7 @@ import dotenv from "dotenv";
 dotenv.config();
 
 
-const sequelize = new Sequelize('Salary_Management_System', `${process.env.DATABASE_USERNAME}`, `${process.env.DATABASE_PASSWORD}`,
+const sequelize = new Sequelize(`${process.env.DATABASE_NAME}`, `${process.env.DATABASE_USERNAME}`, `${process.env.DATABASE_PASSWORD}`,
     {
 
         host: 'localhost',
@@ -20,4 +20,5 @@ const DB = async () => {
         console.log("Error in connecting to db ", error);
     }
 }
+
 export { DB, sequelize };

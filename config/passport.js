@@ -2,6 +2,7 @@ import passport from "passport";
 import { Strategy as LocalStrategy } from "passport-local";
 import User from "../model/user.model.js";
 import Emply from "../model/employ.model.js";
+import bcrypt from 'bcrypt';
 
 passport.use(new LocalStrategy(
     {
@@ -19,7 +20,6 @@ passport.use(new LocalStrategy(
                     }
                 });
         } else {
-
             user = await User.findOne(
                 {
                     where: {
@@ -30,14 +30,20 @@ passport.use(new LocalStrategy(
         if (!user) {
             return done(null, false);
         } else {
-            if (user && email != user.email || password != user.password) {
+            if (user && email != user.email) {
                 return done(null, false);
-            } else {
-                return done(null, user);
+            }
+            else {
+                const match = await bcrypt.compare(password, user.password);
+                if (match) {
+                    return done(null, user);
+                }
+                else {
+                    return done(null, false);
+                }
             }
         }
     }));
-
 
 
 passport.serializeUser(function (user, done) {
@@ -46,6 +52,7 @@ passport.serializeUser(function (user, done) {
         role: user.role
     });
 });
+
 
 passport.deserializeUser(async function (userObj, done) {
     let user = {};
@@ -77,7 +84,6 @@ passport.checkAuthentication = function (req, res, next) {
         return next();
     } else {
         return res.redirect('/api/v1/admin/sign_in');
-
     }
 }
 
@@ -88,9 +94,6 @@ passport.setAuthenticatedUser = function (req, res, next) {
     }
     next();
 }
-
-
-
 
 
 

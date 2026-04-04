@@ -21,11 +21,11 @@ db.Attendence = Attendence;
 db.Emply.hasMany(db.Slry, { foreignKey: 'emplyId' });
 db.Slry.belongsTo(db.Emply, { foreignKey: 'emplyId' });
 
-// emply to leave relation
+// emply to leave relation 
 db.Emply.hasMany(db.Leave, { foreignKey: 'emplyId' });
 db.Leave.belongsTo(db.Emply, { foreignKey: 'emplyId' });
 
-// emply to attendence relation
+// emply to attendence relation 
 db.Emply.hasMany(db.Attendence, { foreignKey: 'emplyId' });
 db.Attendence.belongsTo(db.Emply, { foreignKey: 'emplyId' });
 

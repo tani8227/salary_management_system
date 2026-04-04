@@ -1,7 +1,7 @@
 import express from "express";
 import dotenv from "dotenv";
 dotenv.config();
-const port = process.env.PORT;
+const port = process.env.PORT || 8000;
 import passport from "passport";
 import { DB, sequelize } from "./config/db.js"
 import session from "express-session";
@@ -27,10 +27,9 @@ const sessionStore = new sequelizeStore(
         db: sequelize,
         checkExpirationInterval: 15 * 60 * 1000,
         expiration: 24 * 60 * 60 * 1000
-
     });
 
-
+sessionStore.sync();
 
 app.set('layout extractStyles', true);
 app.set('layout extractScripts', true);
@@ -62,7 +61,6 @@ app.use(setFlash);
 
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
-app.use(express.static('assets'));
 app.use(Layouts);
 
 app.use("/", routes);
@@ -73,8 +71,6 @@ app.listen(port, (err) => {
     console.log("server is running on port :", port);
 
 });
-
-
 
 
 
